@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مولد كلمات المرور</title>
+<style>
+    body {
+        background: #000;
+        color: #ff4d4d;
+        font-family: "Tajawal", sans-serif;
+        padding: 20px;
+    }
+
+    h2 { color: #ff1a1a; }
+
+    button {
+        background: red;
+        color: #fff;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    button:hover { background: #ff3333; }
+
+    ul { margin-bottom: 25px; }
+    li { margin: 5px 0; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h1>مولد كلمات المرور</h1>
+<button onclick="generatePasswords()">توليد كلمات المرور</button>
+
+<div id="lists"></div>
+
+<script>
+// دوال توليد كلمات مرور
+function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min)) + min;
+}
+
+function generatePassword(length, chars) {
+    let pass = '';
+    for (let i = 0; i < length; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return pass;
+}
+
+// المولد الرئيسي
+function generatePasswords() {
+    const listsDiv = document.getElementById('lists');
+    listsDiv.innerHTML = '';
+
+    // تعريف قوائم الكلمات
+    const categories = [
+        {name:"سهلة", chars:"abcdefghijklmnopqrstuvwxyz0123456789", length:6},
+        {name:"متوسطة", chars:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", length:8},
+        {name:"صعبة", chars:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()", length:12},
+        {name:"سهلة وسهلة التذكر", chars:"abcde12345fghij67890", length:8},
+        {name:"متوسطة وسهلة
